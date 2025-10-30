@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi - Tailwind CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+        
+        <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">
+            Form Registrasi
+        </h2>
+        
+        <form id="registrationForm">
+            
+            <div class="mb-4">
+                <label for="nama_depan" class="block text-gray-700 text-sm font-semibold mb-2">
+                    Nama Depan
+                </label>
+                <input 
+                    type="text" 
+                    id="nama_depan" name="nama_depan"
+                    placeholder="Masukkan nama depan Anda"
+                    class="shadow-sm appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label for="nama_belakang" class="block text-gray-700 text-sm font-semibold mb-2">
+                    Nama Belakang
+                </label>
+                <input
+                    type="text"
+                    id="nama_belakang" name="nama_belakang"
+                    placeholder="Masukkan nama belakang Anda"
+                    class="shadow-sm appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    required
+                >
+            </div>
+
+            <div class="mb-6">
+                <label for="nilai_angka" class="block text-gray-700 text-sm font-semibold mb-2">
+                    Nilai Angka
+                </label>
+                <input
+                    type="number"
+                    id="nilai_angka" name="nilai_angka"
+                    placeholder="Masukkan nilai angka (0-100)"
+                    min="0" max="100"
+                    class="shadow-sm appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    required
+                >
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button 
+                    type="submit" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 ease-in-out"
+                >
+                    Kirim
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // Menunggu sampai seluruh halaman HTML selesai dimuat
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. Ambil elemen form berdasarkan ID-nya
+            const form = document.getElementById("registrationForm");
+            
+            // 2. Tambahkan 'event listener' yang akan berjalan saat form di-submit (tombol diklik)
+            form.addEventListener("submit", function(event) {
+
+                // 3. Mencegah form dari perilaku default-nya (yaitu reload halaman)
+                event.preventDefault();
+
+                // 4. Ambil nilai (value) dari input 'nama_depan'
+                const namaDepan = document.getElementById("nama_depan").value;
+9
+                // 5. Ambil nilai (value) dari input 'nama_belakang'
+                const namaBelakang = document.getElementById("nama_belakang").value;
+
+                // 6. Ambil nilai (value) dari input 'nilai_angka'
+                const nilaiAngka = parseInt(document.getElementById("nilai_angka").value);
+
+                // 7. Konversi nilai angka ke nilai huruf
+                let nilaiHuruf;
+                if (nilaiAngka >= 80) {
+                    nilaiHuruf = 'A';
+                } else if (nilaiAngka >= 70) {
+                    nilaiHuruf = 'B';
+                } else if (nilaiAngka >= 60) {
+                    nilaiHuruf = 'C';
+                } else if (nilaiAngka >= 50) {
+                    nilaiHuruf = 'D';
+                } else {
+                    nilaiHuruf = 'E';
+                }
+
+                // 8. Buat string sesuai format yang diminta
+                const namaLengkap = `Nama Lengkap : ${namaDepan} ${namaBelakang}.`;
+                const nilaiAngkaStr = `Nilai Angka : ${nilaiAngka}`;
+                const nilaiHurufStr = `Nilai Huruf : ${nilaiHuruf}`;
+
+                // 9. Tampilkan string tersebut di console log
+                console.log(namaLengkap);
+                console.log(nilaiAngkaStr);
+                console.log(nilaiHurufStr);
+            });
+        });
+    </script>
+
+</body>
+</html>
